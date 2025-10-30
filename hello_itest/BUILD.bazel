@@ -1,0 +1,8 @@
+load("@rules_rust//rust:defs.bzl", "rust_test")
+
+rust_test(
+    name = "hello_itest",
+    srcs = ["src/test.rs"],
+    data = ["//hello_world"],
+    deps = ["@rules_rust//rust/runfiles"],
+)
