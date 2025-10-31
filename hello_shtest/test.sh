@@ -44,5 +44,9 @@ fi
 # We can also run rust_test targets from here. The same would
 # be expected to work for running data dependency rust_test targets from a
 # rust_test.
+#
+# In my testing, these targets have less trasnparent rlocationpaths by
+# default, and so I always access it through rlocationpath provided
+# by bazel to the test target.
 binary=$(rlocation "$HELLO_ITEST_RLOC")
 "$binary"
