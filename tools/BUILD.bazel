@@ -1,6 +1,15 @@
+load("@aspect_rules_lint//format:defs.bzl", "format_multirun")
 load("@bazelrc-preset.bzl", "bazelrc_preset")
 
 bazelrc_preset(
     name = "preset",
     strict = True,
+)
+
+format_multirun(
+    name = "format",
+    rust = "@rules_rust//:rustfmt",
+    shell = "@aspect_rules_lint//format:shfmt",
+    starlark = "@buildifier_prebuilt//:buildifier",
+    visibility = ["//visibility:public"],
 )

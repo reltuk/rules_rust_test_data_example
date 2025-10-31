@@ -3,6 +3,13 @@ load("@rules_shell//shell:sh_test.bzl", "sh_test")
 sh_test(
     name = "hello_shtest",
     srcs = ["test.sh"],
-    data = ["//hello_world"],
+    data = [
+        "//hello_itest",
+        "//hello_world",
+    ],
+    env = {
+        "HELLO_ITEST_RLOC": "$(rlocationpath //hello_itest)",
+        "HELLO_WORLD_RLOC": "$(rlocationpath //hello_world)",
+    },
     deps = ["@rules_shell//shell/runfiles"],
 )

@@ -4,5 +4,9 @@ rust_test(
     name = "hello_itest",
     srcs = ["src/test.rs"],
     data = ["//hello_world"],
+    env = {
+        "HELLO_WORLD_RLOC": "$(rlocationpath //hello_world)",
+    },
+    visibility = ["//hello_shtest:__pkg__"],
     deps = ["@rules_rust//rust/runfiles"],
 )
